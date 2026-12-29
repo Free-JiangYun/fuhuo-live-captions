@@ -1,5 +1,7 @@
 # FuHuo Live Captions
 
+[Try the caption replay](https://free-jiangyun.github.io/fuhuo-mail/#captions) · I used Grok chat to draft a station announcement, then tested how FuHuo handles a missing sentence.
+
 A Windows app for following speech in two languages. The caption panel keeps the raw transcript in view while a cleaned transcript and translation arrive.
 
 **What happens if the translator skips “Please mind the gap”?** A fluent first and last sentence can hide a missing warning. This example follows one announcement through a failed response and two possible retry outcomes.
