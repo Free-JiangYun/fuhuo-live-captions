@@ -1,0 +1,65 @@
+{
+  "version": "0.3.10",
+  "fixture": "Synthetic observations from a local run. Times illustrate one cue.",
+  "cases": [
+    {
+      "id": "complete-two-pair",
+      "input": "Source: Attention please, the train to Beijing is arriving at platform 3.\nTranslation: 请注意，开往北京的列车即将到达 3 号站台。\nSource: Passengers please prepare to board.\nTranslation: 请旅客做好上车准备。",
+      "want": "请注意，开往北京的列车即将到达 3 号站台。 请旅客做好上车准备。",
+      "source": "Attention please, the train to Beijing is arriving at platform 3. Passengers please prepare to board.",
+      "actual": "请注意，开往北京的列车即将到达 3 号站台。 请旅客做好上车准备。"
+    },
+    {
+      "id": "missing-middle",
+      "input": "Source: The next station is Shanghai Hongqiao.\nTranslation: 下一站是上海虹桥。\nSource: Please mind the gap.\nSource: Doors will close automatically.\nTranslation: 车门将自动关闭。",
+      "want": "",
+      "source": "The next station is Shanghai Hongqiao. Please mind the gap. Doors will close automatically.",
+      "actual": ""
+    },
+    {
+      "id": "empty-last",
+      "input": "Source: Welcome aboard the high-speed train.\nTranslation: 欢迎乘坐本次高速列车。\nSource: Have a pleasant journey.\nTranslation:",
+      "want": "",
+      "source": "Welcome aboard the high-speed train. Have a pleasant journey.",
+      "actual": ""
+    },
+    {
+      "id": "time-and-bold",
+      "input": "**Source:** The 08:45 express to Guangzhou is now boarding at platform 5.\n**Translation:** 08:45 开往广州的特快列车正在 5 号站台检票上车。",
+      "want": "08:45 开往广州的特快列车正在 5 号站台检票上车。",
+      "source": "The 08:45 express to Guangzhou is now boarding at platform 5.",
+      "actual": "08:45 开往广州的特快列车正在 5 号站台检票上车。"
+    }
+  ],
+  "retryInput": "Source: The next station is Shanghai Hongqiao.\nTranslation: 下一站是上海虹桥。\nSource: Please mind the gap.\nTranslation: 请注意站台间隙。\nSource: Doors will close automatically.\nTranslation: 车门将自动关闭。",
+  "recovered": {
+    "ok": true,
+    "text": "下一站是上海虹桥。 请注意站台间隙。 车门将自动关闭。",
+    "count": 2
+  },
+  "exhausted": {
+    "ok": false,
+    "text": "",
+    "count": 2
+  },
+  "display": {
+    "waiting": {
+      "time": "08:44:52",
+      "src": "next station shanghai hongqiao please mind the gap doors will close automatically",
+      "clean": "The next station is Shanghai Hongqiao. Please mind the gap. Doors will close automatically.",
+      "dst": "…"
+    },
+    "unavailable": {
+      "time": "08:44:52",
+      "src": "next station shanghai hongqiao please mind the gap doors will close automatically",
+      "clean": "The next station is Shanghai Hongqiao. Please mind the gap. Doors will close automatically.",
+      "dst": "（未翻译）"
+    },
+    "final": {
+      "time": "08:44:52",
+      "src": "next station shanghai hongqiao please mind the gap doors will close automatically",
+      "clean": "The next station is Shanghai Hongqiao. Please mind the gap. Doors will close automatically.",
+      "dst": "下一站是上海虹桥。 请注意站台间隙。 车门将自动关闭。"
+    }
+  }
+}
